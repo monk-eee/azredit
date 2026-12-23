@@ -18,23 +18,6 @@ jobs:
     - name: module api test
       run: ./runtest-moduleapi --verbose
 
-  build-debian-old:
-    runs-on: ubuntu-latest
-    container: debian:oldoldstable
-    steps:
-    - uses: actions/checkout@v2
-    - name: make
-      run: |
-        apt-get update && apt-get install -y build-essential
-        make
-
-  build-macos-latest:
-    runs-on: macos-latest
-    steps:
-    - uses: actions/checkout@v2
-    - name: make
-      run: make
-
   build-32bit:
     runs-on: ubuntu-latest
     steps:

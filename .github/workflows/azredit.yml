@@ -1,0 +1,24 @@
+name: Azredit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  azure-behaviour:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+    - uses: actions/checkout@v4
+    - run: docker build -f azredit/Dockerfile -t azredit:ci .
+    - run: python3 azredit/tests/run.py azredit:ci
+      env:
+        CONTAINER_ENGINE: docker

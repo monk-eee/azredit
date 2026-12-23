@@ -148,6 +148,7 @@ client *createClient(connection *conn) {
      * directly authenticated. */
     c->authenticated = (c->user->flags & USER_FLAG_NOPASS) &&
                        !(c->user->flags & USER_FLAG_DISABLED);
+    c->azredit_expires = 0;
     c->replstate = REPL_STATE_NONE;
     c->repl_put_online_on_ack = 0;
     c->reploff = 0;

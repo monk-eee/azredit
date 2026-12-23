@@ -833,6 +833,7 @@ typedef struct client {
     time_t obuf_soft_limit_reached_time;
     uint64_t flags;         /* Client flags: CLIENT_* macros. */
     int authenticated;      /* Needed when the default user requires auth. */
+    long long azredit_expires; /* Azredit: token expiry in ms, or 0. */
     int replstate;          /* Replication state if this is a slave. */
     int repl_put_online_on_ack; /* Install slave write handler on first ACK. */
     int repldbfd;           /* Replication DB file descriptor. */
@@ -2532,5 +2533,10 @@ int tlsConfigure(redisTLSContextConfig *ctx_config);
     printf("-- MARK %s:%d --\n", __FILE__, __LINE__)
 
 int iAmMaster(void);
+
+/* Azredit: returns the token's expiry in ms, or 0 when it is not accepted. */
+long long azreditAuthenticate(robj *username, robj *password);
+char *azreditConfig(sds *argv, int argc);
+void azreditStart(void);
 
 #endif

@@ -573,6 +573,8 @@ void loadServerConfigFromString(char *config) {
                 goto loaderr;
             }
             server.notify_keyspace_events = flags;
+        } else if (!strncasecmp(argv[0],"azure-",6)) {
+            if ((err = azreditConfig(argv,argc))) goto loaderr;
         } else if (!strcasecmp(argv[0],"user") && argc >= 2) {
             int argc_err;
             if (ACLAppendUserForLoading(argv,argc,&argc_err) == C_ERR) {

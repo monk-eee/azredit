@@ -1687,6 +1687,10 @@ void clientsCron(void) {
         /* The following functions do different service checks on the client.
          * The protocol is that they return non-zero if the client was
          * terminated. */
+        if (c->azredit_expires && now >= c->azredit_expires) {
+            freeClient(c);
+            continue;
+        }
         if (clientsCronHandleTimeout(c,now)) continue;
         if (clientsCronResizeQueryBuffer(c)) continue;
         if (clientsCronTrackExpansiveClients(c)) continue;
@@ -5494,6 +5498,7 @@ int main(int argc, char **argv) {
     #endif /* __linux__ */
         moduleLoadFromQueue();
         ACLLoadUsersAtStartup();
+        azreditStart();
         InitServerLast();
         loadDataFromDisk();
         if (server.cluster_enabled) {

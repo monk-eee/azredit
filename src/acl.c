@@ -1047,7 +1047,11 @@ int ACLCheckUserCredentials(robj *username, robj *password) {
  * The return value is C_OK or C_ERR with the same meaning as
  * ACLCheckUserCredentials(). */
 int ACLAuthenticateUser(client *c, robj *username, robj *password) {
-    if (ACLCheckUserCredentials(username,password) == C_OK) {
+    /* Azredit: Entra tokens are checked first. Everything else, including
+     * access keys, takes the unmodified Redis path. */
+    long long expires = azreditAuthenticate(username,password);
+    if (expires || ACLCheckUserCredentials(username,password) == C_OK) {
+        c->azredit_expires = expires;
         c->authenticated = 1;
         c->user = ACLGetUserByName(username->ptr,sdslen(username->ptr));
         moduleNotifyUserChanged(c);

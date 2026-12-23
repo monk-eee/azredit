@@ -1,0 +1,60 @@
+{
+  "target": "Azure Cache for Redis Basic, Standard and Premium (Redis 6.0)",
+  "engine": "6.0.20",
+  "evidence_levels": {
+    "upstream": "Redis's own code and test suite",
+    "documented": "follows Microsoft documentation, not compared with a real cache",
+    "assumed": "our best understanding, not compared with a real cache",
+    "recorded": "matches a capture from a real cache"
+  },
+  "behaviours": [
+    {
+      "behaviour": "Data commands and RESP2/RESP3",
+      "evidence": "upstream",
+      "check": "./runtest"
+    },
+    {
+      "behaviour": "Entra sign-in and refusals",
+      "evidence": "documented",
+      "check": "azredit/tests/azure_behaviour.py"
+    },
+    {
+      "behaviour": "Blocked commands",
+      "evidence": "documented",
+      "check": "azredit/tests/azure_behaviour.py"
+    },
+    {
+      "behaviour": "Memory policy, samples, databases and buffer limits",
+      "evidence": "documented",
+      "check": "azredit/tests/azure_behaviour.py"
+    },
+    {
+      "behaviour": "Access keys can be turned off",
+      "evidence": "documented",
+      "check": "azredit/entrypoint.sh"
+    },
+    {
+      "behaviour": "Exact rules behind the three built-in access policies",
+      "evidence": "assumed",
+      "check": "azredit/tests/azure_behaviour.py"
+    },
+    {
+      "behaviour": "Error text for a refused token",
+      "evidence": "assumed",
+      "check": "azredit/tests/azure_behaviour.py",
+      "note": "Uses Redis 6.0's own text"
+    },
+    {
+      "behaviour": "How a connection ends when its token expires",
+      "evidence": "assumed",
+      "check": "azredit/tests/azure_behaviour.py",
+      "note": "Closed within a few seconds, without a message"
+    },
+    {
+      "behaviour": "INFO output",
+      "evidence": "assumed",
+      "check": "none",
+      "note": "Reports Redis 6.0.20's own values"
+    }
+  ]
+}

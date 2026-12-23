@@ -18,7 +18,9 @@ git diff --stat 6.0.20 -- src
 
 ## Azure changes something
 
-1. Capture the new behaviour from a non-production cache.
+1. Capture the new behaviour from a non-production cache with
+   [`tests/record.py`](tests/record.py), and compare it with Azredit. Azure only
+   lets tenants that had a cache before April 2026 create a new one.
 2. Add a failing check to `azredit/tests/azure_behaviour.py`.
 3. Change `src/azredit.c`, then update `azredit/conformance.json`.
 

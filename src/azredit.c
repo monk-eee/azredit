@@ -138,7 +138,10 @@ void azreditStart(void) {
         }
         /* No access key configured means access keys are turned off. */
         user *def = ACLGetUserByName("default",7);
-        if (def->flags & USER_FLAG_NOPASS) ACLSetUser(def,"off",-1);
+        if (def->flags & USER_FLAG_NOPASS) {
+            ACLSetUser(def,"resetpass",-1);
+            ACLSetUser(def,"off",-1);
+        }
     }
     if (checker_argv && startChecker() == C_ERR)
         serverLog(LL_WARNING,"Can't start the token checker: %s",strerror(errno));
